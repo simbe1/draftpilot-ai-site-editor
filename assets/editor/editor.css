@@ -1,0 +1,17 @@
+/* DraftPilot AI editor assets — sidebar and inspector UI only.
+   Block preview styles live in canvas.css so they can be printed into the
+   iframed editor canvas. */
+.simbe-repeat-item {
+	border: 1px solid #e0e0e1;
+	border-radius: 6px;
+	padding: 12px;
+	margin-bottom: 12px;
+	background: #fff;
+}
+.simbe-panel {
+	padding: 4px 4px 16px;
+}
+.simbe-panel-hint {
+	font-size: 13px;
+	color: #50575e;
+}

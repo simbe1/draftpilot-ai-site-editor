@@ -1,0 +1,765 @@
+/* =========================================================
+   DraftPilot AI admin
+   ========================================================= */
+
+:root {
+	--simbe-violet: #6d28d9;
+	--simbe-indigo: #4f46e5;
+	--simbe-cyan: #06b6d4;
+	--simbe-bg: #f4f5fb;
+	--simbe-card: #ffffff;
+	--simbe-border: #e5e7eb;
+	--simbe-text: #1f2937;
+	--simbe-muted: #6b7280;
+	--simbe-green: #10b981;
+	--simbe-red: #ef4444;
+	--simbe-radius: 14px;
+	--simbe-grad: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
+}
+
+.simbe-wrap {
+	margin: 24px 16px 40px 0;
+	color: var(--simbe-text);
+	font-size: 14px;
+}
+
+.simbe-wrap * {
+	box-sizing: border-box;
+}
+
+/* ---- Header ------------------------------------------------- */
+.simbe-header {
+	background: var(--simbe-grad);
+	border-radius: var(--simbe-radius);
+	padding: 26px 30px;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 14px 30px rgba(79, 70, 229, 0.28);
+}
+
+.simbe-header::after {
+	content: '';
+	position: absolute;
+	top: -70px;
+	right: -40px;
+	width: 240px;
+	height: 240px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.simbe-logo {
+	width: 54px;
+	height: 54px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.18);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+}
+
+.simbe-logo .dashicons {
+	font-size: 30px;
+	width: 30px;
+	height: 30px;
+	color: #fff;
+}
+
+.simbe-header-text h1 {
+	margin: 0;
+	color: #fff;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.3px;
+}
+
+.simbe-header-text h1 span {
+	font-weight: 400;
+	opacity: 0.85;
+}
+
+.simbe-header-text p {
+	margin: 4px 0 0;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 13px;
+	max-width: 560px;
+}
+
+.simbe-version {
+	margin-left: auto;
+	background: rgba(255, 255, 255, 0.18);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	color: #fff;
+	border-radius: 999px;
+	padding: 3px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	position: relative;
+	z-index: 1;
+	flex: 0 0 auto;
+}
+
+/* ---- Tabs ---------------------------------------------------- */
+.simbe-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 22px 0;
+}
+
+.simbe-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 18px;
+	border-radius: 10px;
+	background: #fff;
+	border: 1px solid var(--simbe-border);
+	color: var(--simbe-muted);
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 13px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	transition: all 0.15s ease;
+}
+
+.simbe-tab .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.simbe-tab:hover {
+	color: var(--simbe-indigo);
+	border-color: #c7d2fe;
+	transform: translateY(-1px);
+}
+
+.simbe-tab.active {
+	background: var(--simbe-grad);
+	border-color: transparent;
+	color: #fff;
+	box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+/* ---- Cards --------------------------------------------------- */
+.simbe-dashboard {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+.simbe-card {
+	background: var(--simbe-card);
+	border: 1px solid var(--simbe-border);
+	border-radius: var(--simbe-radius);
+	padding: 24px;
+	margin-top: 0;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.simbe-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.simbe-card h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #111827;
+}
+
+.simbe-card-head-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	flex: 0 0 auto;
+}
+
+.simbe-badge {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	border-radius: 999px;
+	padding: 3px 10px;
+}
+
+.simbe-badge-ai {
+	background: linear-gradient(135deg, #7c3aed, #4f46e5);
+	color: #fff;
+}
+
+.simbe-badge-menu {
+	background: #ecfeff;
+	color: #0891b2;
+}
+
+.simbe-badge-settings {
+	background: #eef2ff;
+	color: #4f46e5;
+}
+
+/* ---- Notices -------------------------------------------------- */
+.simbe-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	border-radius: 10px;
+	margin: 14px 0 18px;
+	font-size: 13px;
+}
+
+.simbe-notice .dashicons {
+	margin-top: 1px;
+}
+
+.simbe-notice p {
+	margin: 4px 0 0;
+}
+
+.simbe-notice-warning {
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	color: #92400e;
+}
+
+.simbe-notice-warning .dashicons {
+	color: #f59e0b;
+}
+
+.simbe-notice-warning .simbe-btn {
+	margin-left: auto;
+	flex: 0 0 auto;
+}
+
+.simbe-notice-success {
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #065f46;
+}
+
+.simbe-notice-success .dashicons {
+	color: var(--simbe-green);
+}
+
+/* ---- Buttons -------------------------------------------------- */
+.simbe-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 9px 16px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	transition: all 0.15s ease;
+	line-height: 1.4;
+}
+
+.simbe-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.simbe-btn-lg {
+	padding: 12px 22px;
+	font-size: 14px;
+}
+
+.simbe-btn-small {
+	padding: 5px 12px;
+	font-size: 12px;
+	border-radius: 8px;
+}
+
+.simbe-btn-primary {
+	background: var(--simbe-grad);
+	color: #fff;
+	box-shadow: 0 5px 14px rgba(79, 70, 229, 0.3);
+}
+
+.simbe-btn-primary:hover {
+	color: #fff;
+	filter: brightness(1.07);
+	transform: translateY(-1px);
+	box-shadow: 0 8px 18px rgba(79, 70, 229, 0.38);
+}
+
+.simbe-btn-primary[disabled] {
+	opacity: 0.55;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+	filter: none;
+}
+
+.simbe-btn-secondary {
+	background: #fff;
+	border-color: var(--simbe-border);
+	color: #374151;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.simbe-btn-secondary:hover {
+	color: var(--simbe-indigo);
+	border-color: #c7d2fe;
+	background: #f8faff;
+}
+
+.simbe-btn-ghost {
+	background: transparent;
+	border-color: transparent;
+	color: var(--simbe-muted);
+}
+
+.simbe-btn-ghost:hover {
+	color: var(--simbe-indigo);
+	background: #f3f4f6;
+}
+
+.simbe-btn-danger {
+	background: #fff;
+	border: 1px solid #fecaca;
+	color: #dc2626;
+}
+
+.simbe-btn-danger:hover {
+	background: #fef2f2;
+	border-color: #fca5a5;
+	color: #b91c1c;
+}
+
+.simbe-btn-danger[disabled] {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.simbe-link {
+	color: var(--simbe-indigo);
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.simbe-link:hover {
+	text-decoration: underline;
+}
+
+/* ---- Form controls --------------------------------------------- */
+.simbe-label {
+	display: block;
+	font-weight: 600;
+	margin: 14px 0 6px;
+}
+
+.simbe-hint {
+	color: var(--simbe-muted);
+	font-size: 13px;
+	margin-top: 0;
+}
+
+.simbe-brief {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	font-size: 14px;
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	padding: 12px 14px;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.simbe-brief:focus {
+	border-color: var(--simbe-indigo);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+	outline: none;
+}
+
+.simbe-input {
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	padding: 8px 12px;
+	font-size: 13px;
+	background: #fff;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.simbe-input:focus {
+	border-color: var(--simbe-indigo);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+	outline: none;
+}
+
+.simbe-field {
+	margin-bottom: 8px;
+}
+
+.simbe-field-note {
+	color: var(--simbe-muted);
+	font-size: 12.5px;
+	margin: 6px 0 0;
+}
+
+/* ---- Actions / status / progress -------------------------------- */
+.simbe-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 16px;
+	flex-wrap: wrap;
+}
+
+.simbe-status {
+	font-size: 13px;
+}
+
+.simbe-status.error {
+	color: var(--simbe-red);
+}
+
+.simbe-status.ok {
+	color: var(--simbe-green);
+}
+
+.simbe-progress-wrap {
+	margin-top: 18px;
+}
+
+.simbe-progress {
+	background: #eef0f4;
+	border-radius: 999px;
+	height: 10px;
+	overflow: hidden;
+}
+
+.simbe-progress-bar {
+	background: var(--simbe-grad);
+	height: 100%;
+	width: 0;
+	border-radius: 999px;
+	transition: width 0.4s ease;
+}
+
+.simbe-progress-message {
+	font-size: 13px;
+	color: var(--simbe-muted);
+	margin: 8px 0 0;
+}
+
+.simbe-last-gen {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 20px;
+	padding: 14px 16px;
+	background: #f8fafc;
+	border: 1px solid var(--simbe-border);
+	border-radius: 10px;
+}
+
+.simbe-last-gen .dashicons {
+	color: var(--simbe-green);
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+}
+
+.simbe-last-gen p {
+	margin: 2px 0 0;
+	color: var(--simbe-muted);
+	font-size: 12.5px;
+}
+
+.simbe-last-gen .simbe-btn {
+	margin-left: auto;
+	flex: 0 0 auto;
+}
+
+/* ---- Pages list / table ----------------------------------------- */
+.simbe-page-list {
+	margin: 0;
+	list-style: none;
+}
+
+.simbe-page-list li {
+	padding: 9px 0;
+	border-bottom: 1px solid #f3f4f6;
+}
+
+.simbe-page-list li:last-child {
+	border-bottom: 0;
+}
+
+.simbe-page-list a {
+	font-weight: 600;
+	text-decoration: none;
+	color: #111827;
+}
+
+.simbe-page-list a:hover {
+	color: var(--simbe-indigo);
+}
+
+.simbe-page-meta {
+	display: block;
+	color: var(--simbe-muted);
+	font-size: 12px;
+	margin-top: 2px;
+}
+
+.simbe-table {
+	border: 1px solid var(--simbe-border);
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.simbe-table-row {
+	display: grid;
+	grid-template-columns: 1.4fr 0.7fr 1fr;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid #f3f4f6;
+	font-size: 13px;
+}
+
+.simbe-table-row:last-child {
+	border-bottom: 0;
+}
+
+.simbe-table-head {
+	background: #f8fafc;
+	font-weight: 600;
+	color: var(--simbe-muted);
+	text-transform: uppercase;
+	font-size: 11px;
+	letter-spacing: 0.5px;
+}
+
+.simbe-page-title em {
+	display: block;
+	color: var(--simbe-muted);
+	font-size: 12px;
+	font-style: normal;
+}
+
+.simbe-row-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+.simbe-status-badge {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+	border-radius: 999px;
+	padding: 3px 10px;
+}
+
+.simbe-status-publish {
+	background: #ecfdf5;
+	color: #047857;
+}
+
+.simbe-status-draft {
+	background: #fef3c7;
+	color: #b45309;
+}
+
+.simbe-status-pending,
+.simbe-status-future {
+	background: #e0f2fe;
+	color: #0369a1;
+}
+
+.simbe-empty {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--simbe-muted);
+}
+
+.simbe-empty .dashicons {
+	font-size: 42px;
+	width: 42px;
+	height: 42px;
+	color: #c7d2fe;
+}
+
+.simbe-empty p {
+	margin: 6px 0;
+}
+
+/* ---- Nav menu tab ------------------------------------------------ */
+.simbe-menu-layout {
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+.simbe-menu-pages {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 18px;
+	margin-top: 8px;
+}
+
+.simbe-check-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.simbe-check-tools a {
+	color: var(--simbe-indigo);
+	text-decoration: none;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.simbe-checks {
+	max-height: 220px;
+	overflow: auto;
+	border: 1px solid var(--simbe-border);
+	border-radius: 10px;
+	padding: 6px 10px;
+	background: #fcfcfd;
+}
+
+.simbe-check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 4px;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.simbe-check input {
+	accent-color: var(--simbe-indigo);
+}
+
+.simbe-menu-list .simbe-menu-item {
+	padding: 10px 0;
+	border-bottom: 1px solid #f3f4f6;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.simbe-menu-list .simbe-menu-item:last-child {
+	border-bottom: 0;
+}
+
+.simbe-menu-item-name {
+	font-weight: 600;
+}
+
+.simbe-menu-item-name a {
+	text-decoration: none;
+	color: #111827;
+}
+
+.simbe-menu-item-name a:hover {
+	color: var(--simbe-indigo);
+}
+
+.simbe-menu-item-meta {
+	font-size: 12px;
+	color: var(--simbe-muted);
+}
+
+/* ---- Settings form ------------------------------------------------ */
+.simbe-form th {
+	padding-top: 16px;
+}
+
+.simbe-form .simbe-input,
+.simbe-form input[type='text'],
+.simbe-form input[type='url'],
+.simbe-form input[type='password'],
+.simbe-form input.regular-text {
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	padding: 7px 12px;
+	box-shadow: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.simbe-form input.regular-text:focus {
+	border-color: var(--simbe-indigo);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.simbe-submit {
+	margin-top: 20px;
+	padding-top: 18px;
+	border-top: 1px solid var(--simbe-border);
+}
+
+/* ---- Privacy tab ---------------------------------------------------- */
+.simbe-privacy .simbe-prose {
+	line-height: 1.6;
+	color: var(--simbe-text);
+}
+
+.simbe-privacy .simbe-prose p {
+	margin: 0 0 12px;
+}
+
+.simbe-privacy .simbe-prose ul {
+	margin: 0 0 14px;
+	padding-left: 22px;
+	list-style: disc;
+}
+
+.simbe-privacy .simbe-prose li {
+	margin-bottom: 6px;
+}
+
+.simbe-privacy .simbe-prose a {
+	color: var(--simbe-indigo);
+}
+
+/* ---- Responsive ---------------------------------------------------- */
+@media (max-width: 960px) {
+	.simbe-dashboard,
+	.simbe-menu-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.simbe-menu-pages {
+		grid-template-columns: 1fr;
+	}
+
+	.simbe-table-row {
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+
+	.simbe-row-actions {
+		justify-content: flex-start;
+	}
+
+	.simbe-version {
+		display: none;
+	}
+}

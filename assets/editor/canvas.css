@@ -1,0 +1,31 @@
+/* DraftPilot AI — designer block previews in the editor canvas.
+   Enqueued on enqueue_block_assets so WordPress prints these styles into the
+   iframed post editor canvas (see _wp_get_iframed_editor_assets()). */
+.simbe-block-preview {
+	position: relative;
+	border: 1px dashed #c3c4c7;
+	border-radius: 8px;
+	padding: 28px 20px;
+	background: #f9f9fa;
+	min-height: 90px;
+}
+.simbe-block-preview-label {
+	position: absolute;
+	top: 6px;
+	left: 10px;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #787c82;
+	font-weight: 600;
+}
+.simbe-block-preview-title {
+	font-size: 16px;
+	font-weight: 700;
+	margin-top: 14px;
+}
+.simbe-block-preview-text {
+	font-size: 13px;
+	color: #50575e;
+	margin-top: 4px;
+}
